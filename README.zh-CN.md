@@ -6,6 +6,26 @@
 
 [方法与公式](docs/method.md) · [实验配置](experiment.json) · [实验结果与置信区间](results/README.md)
 
+## 项目地图与入门
+
+PRISM 偏好比较 → 共享特征 → 分组 NPMLE 奖励先验 → 用户历史后验 → GRPO 策略 → 本地评测（可选在线评审）。
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 理解方法 | [方法与公式](docs/method.md) · [分组 NPMLE 求解器](grpg/grouped.py) |
+| 查看实验结果 | [结果与不确定性](results/README.md) · [实验配置](experiment.json) |
+| 跟踪数据和奖励准备 | [数据与提示](prism_policy_data.py) · [特征准备](prepare.py) · [奖励拟合](fit_reward.py) · [后验](reward.py) |
+| 跟踪策略训练 | [训练入口](prism_grpo_train.py) · [策略与 LoRA](policy.py) · [GRPO 损失](learn.py) |
+| 跟踪评测 | [生成回答](prism_policy_eval.py) · [本地或在线评审](prism_policy_judge.py) · [历史长度实验](prism_policy_history_audit.py) |
+
+**只读：** 先看方法与结果，阅读无需配置环境。
+
+**检查数据：** 按下文“环境与输入”安装依赖并获取 PRISM 训练和验证数据后，在仓库根目录运行 `python prism_policy_data.py`。该 CPU 检查验证数据划分、先验和提示；对记录的数据会显示 `Verified training prompts: 636 users: 280`。它不写入特征文件，特征由 `prepare.py` 生成。
+
+**训练与评测：** `assets/prior.npz` 提供默认冻结的奖励参数，因此可以不重新拟合。按下文环境说明与步骤 2–3，准备 Qwen 模型、PRISM 数据和支持 BF16 的 CUDA GPU。策略评测需要训练产生的检查点；仓库不包含记录实验的 LoRA 权重。输出默认写入 `work/`，可能包含用户历史和回答，应妥善保管。
+
+**在线评审可选：** 不加 `--online` 时，`prism_policy_judge.py` 生成本地奖励摘要。下文在线步骤使用 DashScope，可能产生费用，并发送历史、问题和回答；仅在允许共享这些数据时运行。
+
 ## 代码与实验的对应关系
 
 奖励模型采用**按用户分组的非参数极大似然估计（NPMLE）**。GRPG 根据同一用户的多条偏好比较，同时估计粒子位置和混合权重。策略训练时，奖励模型的投影和群体先验保持冻结。每位用户的历史决定后验权重，GRPO 只更新策略的 LoRA 参数。
