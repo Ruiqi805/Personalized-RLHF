@@ -6,6 +6,26 @@ How can one example of a user's preferences guide a language model? We use one h
 
 [Method and equations](docs/method.md) · [Experiment configuration](experiment.json) · [Results and uncertainty](results/README.md)
 
+## Project map and first steps
+
+PRISM comparisons → shared features → grouped NPMLE reward prior → user-history posterior → GRPO policy → local evaluation (with optional online judging).
+
+| If you want to... | Start here |
+| --- | --- |
+| Understand the method | [Method and equations](docs/method.md) · [Grouped NPMLE solver](grpg/grouped.py) |
+| Inspect recorded results | [Results and uncertainty](results/README.md) · [Experiment configuration](experiment.json) |
+| Follow data and reward preparation | [Data and prompts](prism_policy_data.py) · [Feature preparation](prepare.py) · [Reward fit](fit_reward.py) · [Posterior](reward.py) |
+| Trace policy training | [Trainer](prism_grpo_train.py) · [Policy and LoRA](policy.py) · [GRPO loss](learn.py) |
+| Trace evaluation | [Generate answers](prism_policy_eval.py) · [Local or online judge](prism_policy_judge.py) · [History audit](prism_policy_history_audit.py) |
+
+**Read only:** Start with the method and results; no environment is needed to read them.
+
+**Check data:** After installing dependencies and obtaining PRISM training and validation data as described in Setup, run `python prism_policy_data.py` from the repository root. This CPU check validates the split, prior and prompts; for the recorded data it reports `Verified training prompts: 636 users: 280`. It does not write feature files; `prepare.py` does that.
+
+**Train and evaluate:** `assets/prior.npz` supplies the default frozen reward parameters, so refitting is optional. Follow Setup and steps 2–3 below with the Qwen model, PRISM data and a BF16-capable CUDA GPU. Policy evaluation needs checkpoints produced by training; the recorded LoRA weights are not included. Outputs default to `work/` and may contain user histories and answers; keep them private.
+
+**Online judging is optional:** Without `--online`, `prism_policy_judge.py` produces a local reward summary. The online steps below use DashScope, may incur charges, and send histories, questions and answers; run them only when sharing those data is permitted.
+
 ## How the code fits together
 
 The reward model uses **grouped nonparametric maximum likelihood (NPMLE)**. Its GRPG solver learns both particle locations and mixture weights from comparisons grouped by user. During policy training, the reward parameters stay frozen. The user's history changes the posterior weights, and GRPO updates only the policy's LoRA adapters.
