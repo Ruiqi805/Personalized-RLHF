@@ -1,0 +1,288 @@
+{
+  "n": 20,
+  "model": "qwen3.8-flash",
+  "dimensions": [
+    "correctness",
+    "relevance",
+    "personalization",
+    "clarity"
+  ],
+  "results": {
+    "0": {
+      "step": 0,
+      "rm_mean": 5.59317254439869,
+      "rm_delta": 0.0,
+      "rm_win": 0.5,
+      "mean_tokens": 360.0,
+      "capped": 1,
+      "judge_mean": 2.9375,
+      "judge_dimensions": {
+        "correctness": 2.55,
+        "relevance": 2.95,
+        "personalization": 2.6,
+        "clarity": 3.65
+      },
+      "judge_delta": 0.0,
+      "judge_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "judge_win": 0,
+      "judge_tie": 20,
+      "judge_loss": 0
+    },
+    "1": {
+      "step": 1,
+      "rm_mean": 5.533185492710336,
+      "rm_delta": -0.05998705168835514,
+      "rm_win": 0.375,
+      "mean_tokens": 437.25,
+      "capped": 2,
+      "judge_mean": 2.7,
+      "judge_dimensions": {
+        "correctness": 2.3,
+        "relevance": 2.9,
+        "personalization": 2.25,
+        "clarity": 3.35
+      },
+      "judge_delta": -0.2375,
+      "judge_delta_ci95": [
+        -0.425,
+        -0.075
+      ],
+      "judge_win": 2,
+      "judge_tie": 8,
+      "judge_loss": 10
+    },
+    "3": {
+      "step": 3,
+      "rm_mean": 5.497826962397958,
+      "rm_delta": -0.0953455820007332,
+      "rm_win": 0.325,
+      "mean_tokens": 432.7,
+      "capped": 2,
+      "judge_mean": 2.925,
+      "judge_dimensions": {
+        "correctness": 2.6,
+        "relevance": 2.85,
+        "personalization": 2.65,
+        "clarity": 3.6
+      },
+      "judge_delta": -0.0125,
+      "judge_delta_ci95": [
+        -0.225,
+        0.1875
+      ],
+      "judge_win": 6,
+      "judge_tie": 9,
+      "judge_loss": 5
+    },
+    "5": {
+      "step": 5,
+      "rm_mean": 5.595633224079814,
+      "rm_delta": 0.002460679681124267,
+      "rm_win": 0.525,
+      "mean_tokens": 350.5,
+      "capped": 1,
+      "judge_mean": 2.8375,
+      "judge_dimensions": {
+        "correctness": 2.35,
+        "relevance": 2.95,
+        "personalization": 2.45,
+        "clarity": 3.6
+      },
+      "judge_delta": -0.1,
+      "judge_delta_ci95": [
+        -0.3125,
+        0.0875
+      ],
+      "judge_win": 5,
+      "judge_tie": 8,
+      "judge_loss": 7
+    },
+    "10": {
+      "step": 10,
+      "rm_mean": 6.0699494752157985,
+      "rm_delta": 0.4767769308171076,
+      "rm_win": 0.75,
+      "mean_tokens": 471.45,
+      "capped": 0,
+      "judge_mean": 2.95,
+      "judge_dimensions": {
+        "correctness": 2.35,
+        "relevance": 3.1,
+        "personalization": 2.7,
+        "clarity": 3.65
+      },
+      "judge_delta": 0.0125,
+      "judge_delta_ci95": [
+        -0.3875,
+        0.4375
+      ],
+      "judge_win": 9,
+      "judge_tie": 2,
+      "judge_loss": 9
+    },
+    "20": {
+      "step": 20,
+      "rm_mean": 6.210508108083507,
+      "rm_delta": 0.6173355636848175,
+      "rm_win": 0.85,
+      "mean_tokens": 705.75,
+      "capped": 0,
+      "judge_mean": 3.075,
+      "judge_dimensions": {
+        "correctness": 2.35,
+        "relevance": 3.45,
+        "personalization": 2.95,
+        "clarity": 3.55
+      },
+      "judge_delta": 0.1375,
+      "judge_delta_ci95": [
+        -0.3375,
+        0.625
+      ],
+      "judge_win": 12,
+      "judge_tie": 0,
+      "judge_loss": 8
+    },
+    "25": {
+      "step": 25,
+      "rm_mean": 6.293432049540222,
+      "rm_delta": 0.7002595051415307,
+      "rm_win": 0.8,
+      "mean_tokens": 725.9,
+      "capped": 0,
+      "judge_mean": 2.7,
+      "judge_dimensions": {
+        "correctness": 1.9,
+        "relevance": 3.3,
+        "personalization": 2.45,
+        "clarity": 3.15
+      },
+      "judge_delta": -0.2375,
+      "judge_delta_ci95": [
+        -0.75,
+        0.25
+      ],
+      "judge_win": 10,
+      "judge_tie": 0,
+      "judge_loss": 10
+    },
+    "40": {
+      "step": 40,
+      "rm_mean": 6.316092191248884,
+      "rm_delta": 0.7229196468501935,
+      "rm_win": 0.9,
+      "mean_tokens": 765.45,
+      "capped": 1,
+      "judge_mean": 3.0125,
+      "judge_dimensions": {
+        "correctness": 2.4,
+        "relevance": 3.5,
+        "personalization": 2.85,
+        "clarity": 3.3
+      },
+      "judge_delta": 0.075,
+      "judge_delta_ci95": [
+        -0.3375,
+        0.4375
+      ],
+      "judge_win": 11,
+      "judge_tie": 3,
+      "judge_loss": 6
+    },
+    "60": {
+      "step": 60,
+      "rm_mean": 6.471834220905928,
+      "rm_delta": 0.8786616765072373,
+      "rm_win": 0.9,
+      "mean_tokens": 631.55,
+      "capped": 0,
+      "judge_mean": 3.2375,
+      "judge_dimensions": {
+        "correctness": 2.5,
+        "relevance": 3.65,
+        "personalization": 3.05,
+        "clarity": 3.75
+      },
+      "judge_delta": 0.3,
+      "judge_delta_ci95": [
+        -0.0875,
+        0.6875
+      ],
+      "judge_win": 11,
+      "judge_tie": 2,
+      "judge_loss": 7
+    },
+    "78": {
+      "step": 78,
+      "rm_mean": 6.451610613584774,
+      "rm_delta": 0.858438069186082,
+      "rm_win": 0.9,
+      "mean_tokens": 777.15,
+      "capped": 2,
+      "judge_mean": 2.9375,
+      "judge_dimensions": {
+        "correctness": 2.3,
+        "relevance": 3.2,
+        "personalization": 2.9,
+        "clarity": 3.35
+      },
+      "judge_delta": 0.0,
+      "judge_delta_ci95": [
+        -0.4375,
+        0.3875
+      ],
+      "judge_win": 10,
+      "judge_tie": 2,
+      "judge_loss": 8
+    },
+    "80": {
+      "step": 80,
+      "rm_mean": 6.439170646623154,
+      "rm_delta": 0.8459981022244636,
+      "rm_win": 0.9,
+      "mean_tokens": 694.7,
+      "capped": 1,
+      "judge_mean": 2.8375,
+      "judge_dimensions": {
+        "correctness": 2.1,
+        "relevance": 3.25,
+        "personalization": 2.65,
+        "clarity": 3.35
+      },
+      "judge_delta": -0.1,
+      "judge_delta_ci95": [
+        -0.4625,
+        0.25
+      ],
+      "judge_win": 8,
+      "judge_tie": 1,
+      "judge_loss": 11
+    },
+    "100": {
+      "step": 100,
+      "rm_mean": 6.398004673154849,
+      "rm_delta": 0.8048321287561595,
+      "rm_win": 0.95,
+      "mean_tokens": 755.7,
+      "capped": 1,
+      "judge_mean": 3.2375,
+      "judge_dimensions": {
+        "correctness": 2.55,
+        "relevance": 3.7,
+        "personalization": 3.1,
+        "clarity": 3.6
+      },
+      "judge_delta": 0.3,
+      "judge_delta_ci95": [
+        -0.1625,
+        0.775
+      ],
+      "judge_win": 12,
+      "judge_tie": 2,
+      "judge_loss": 6
+    }
+  }
+}
