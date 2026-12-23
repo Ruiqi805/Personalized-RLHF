@@ -1,0 +1,8 @@
+torch==2.11.0
+transformers==5.9.0
+numpy==2.4.3
+scipy==1.17.1
+pyarrow==24.0.0
+safetensors==0.7.0
+filelock==3.25.2
+threadpoolctl>=3.1
